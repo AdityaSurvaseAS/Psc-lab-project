@@ -15,15 +15,22 @@ while True:
     if choice == "1":
         name = input("enter name: ")
         while True:
-            marks = int(input("enter marks (0-100): "))
-            if 0 <= marks <= 100:
-                break
-            print("marks must be between 0 and 100")
+            try:
+                marks = int(input("enter marks (0-100): "))
+                if 0 <= marks <= 100:
+                    break
+                print("marks must be between 0 and 100")
+            except ValueError:
+                print("invalid input")
         student = add(students, name, marks)
         print("student added successfully with id", student["id"])
 
     elif choice == "2":
-        student_id = int(input("enter id: "))
+        try:
+            student_id = int(input("enter id: "))
+        except ValueError:
+            print("invalid input")
+            continue
         result = find(students, student_id)
         if result:
             print("student found", result)
@@ -36,15 +43,21 @@ while True:
             continue
 
         while True:
-            student_id = int(input("enter an existing id: "))
-            if find(students, student_id):
-                break
+            try:
+                student_id = int(input("enter an existing id: "))
+                if find(students, student_id):
+                    break
+            except ValueError:
+                print("invalid input")
 
         while True:
-            marks = int(input("enter updated marks (0-100): "))
-            if 0 <= marks <= 100:
-                break
-            print("marks must be between 0 and 100")
+            try:
+                marks = int(input("enter updated marks (0-100): "))
+                if 0 <= marks <= 100:
+                    break
+                print("marks must be between 0 and 100")
+            except ValueError:
+                print("invalid input")
 
         update(students, student_id, marks)
         print("updated")
@@ -55,10 +68,13 @@ while True:
             continue
 
         while True:
-            student_id = int(input("enter an existing id: "))
-            if delete(students, student_id):
-                print("successfully deleted")
-                break
+            try:
+                student_id = int(input("enter an existing id: "))
+                if delete(students, student_id):
+                    print("successfully deleted")
+                    break
+            except ValueError:
+                print("invalid input")
 
     elif choice == "5":
         for student in students:
