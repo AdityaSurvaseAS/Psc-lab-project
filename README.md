@@ -26,7 +26,7 @@ Project Structure
 Student-Record-Manager/
 │
 ├── Functions.py
-├── main.py
+├── PSC_Lab_project.py
 └── README.md
 
 File Description
@@ -41,7 +41,7 @@ Contains reusable functions for:
 - Updating student marks
 - Deleting student records
 
-2. Student_record_manager.py
+2. PSC_Lab_project.py
 
 Contains the main menu-driven program that allows users to interact with the Student Record Manager.
 
